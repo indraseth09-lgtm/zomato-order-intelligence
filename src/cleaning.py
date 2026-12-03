@@ -1,7 +1,7 @@
 
 import pandas as pd
 from pathlib import Path
-
+from sklearn.model_selection import train_test_split
 
 def clean_orders(df):
     """
@@ -89,3 +89,94 @@ def clean_orders(df):
     )
 
     return df
+
+def split_train_test(cleaned):
+    """
+    Split cleaned orders into training and test sets.
+    Preserve the cancellation-class distribution.
+    """
+
+    train, test = train_test_split(
+        cleaned,
+        test_size=0.2,
+        random_state=42,
+        stratify=cleaned["cancelled"],
+    )
+
+    return train.copy(), test.copy()
+
+def flag_outliers(train, test):
+    """
+    Flag order-value outliers using IQR fences calculated
+    exclusively from the training dataset.
+    """
+
+    q1 = train["order_value_inr"].quantile(0.25)
+    q3 = train["order_value_inr"].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower_fence = q1 - (1.5 * iqr)
+    upper_fence = q3 + (1.5 * iqr)
+
+    train = train.copy()
+    test = test.copy()
+
+    train["is_value_outlier"] = (
+        (train["order_value_inr"] < lower_fence) |
+        (train["order_value_inr"] > upper_fence)
+    ).astype(int)
+
+    test["is_value_outlier"] = (
+        (test["order_value_inr"] < lower_fence) |
+        (test["order_value_inr"] > upper_fence)
+    ).astype(int)
+
+    print("Training outliers flagged:", int(train["is_value_outlier"].sum()))
+    print("Test outliers flagged:", int(test["is_value_outlier"].sum()))
+
+    return train, test
+
+def save_train_test(train, test):
+    """
+    Save the train and test datasets after outlier flagging.
+    Preserve their original missing values.
+    """
+
+    Path("data").mkdir(parents=True, exist_ok=True)
+
+    train.to_csv("data/train.csv", index=False)
+    test.to_csv("data/test.csv", index=False)
+
+def impute_train_test(train, test):
+    """
+    Impute missing values using statistics calculated
+    exclusively from the training dataset.
+    """
+
+    train = train.copy()
+    test = test.copy()
+
+    # Calculate numeric medians using training data only.
+    numeric_columns = train.select_dtypes(include="number").columns
+    numeric_medians = train[numeric_columns].median()
+
+    # Calculate weather mode using training data only.
+    weather_mode = train["weather"].mode(dropna=True).iloc[0]
+
+    # Apply training-derived statistics to both datasets.
+    train[numeric_columns] = train[numeric_columns].fillna(numeric_medians)
+    test[numeric_columns] = test[numeric_columns].fillna(numeric_medians)
+
+    train["weather"] = train["weather"].fillna(weather_mode)
+    test["weather"] = test["weather"].fillna(weather_mode)
+
+    # Confirm that no missing values remain.
+    assert train.isna().sum().sum() == 0, "Missing values remain in training data."
+    assert test.isna().sum().sum() == 0, "Missing values remain in test data."
+
+    # Save separate imputed datasets.
+    train.to_csv("data/train_imputed.csv", index=False)
+    test.to_csv("data/test_imputed.csv", index=False)
+
+    return train, test
