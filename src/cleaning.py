@@ -2,7 +2,7 @@
 import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
-
+from src.validation import validate_clean_orders
 
 def update_audit_report(new_rows):
     """
@@ -133,7 +133,8 @@ def clean_orders(df):
     ].copy()
 
     record_step("Step 4: Remove impossible values", df)
-
+    validate_clean_orders(df)
+    print("Cleaned data validation passed.")
     # Write the cleaning-step audit table.
     report_path = Path("reports/partA_data_audit.md")
     report_path.parent.mkdir(parents=True, exist_ok=True)
