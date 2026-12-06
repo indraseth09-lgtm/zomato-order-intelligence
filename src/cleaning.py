@@ -3,6 +3,65 @@ import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 
+
+def update_audit_report(new_rows):
+    """
+    Add or update audit stages in the existing Part A report.
+    Existing stages with matching names are replaced, not duplicated.
+    """
+
+    report_path = Path("reports/partA_data_audit.md")
+
+    lines = report_path.read_text(encoding="utf-8").splitlines()
+
+    # Locate the existing Markdown table.
+    table_start = next(
+        i for i, line in enumerate(lines)
+        if line.startswith("| Cleaning step")
+    )
+
+    table_end = table_start
+    while table_end < len(lines) and lines[table_end].startswith("|"):
+        table_end += 1
+
+    # Read the existing table rows.
+    existing_rows = []
+
+    for line in lines[table_start + 2:table_end]:
+        cells = [
+            cell.strip()
+            for cell in line.strip("|").split("|")
+        ]
+
+        existing_rows.append({
+            "Cleaning step": cells[0],
+            "Rows": int(cells[1]),
+            "Missing cells": int(cells[2]),
+        })
+
+    # Replace stages that are being updated.
+    updated_names = {
+        row["Cleaning step"] for row in new_rows
+    }
+
+    existing_rows = [
+        row for row in existing_rows
+        if row["Cleaning step"] not in updated_names
+    ]
+
+    combined_rows = existing_rows + new_rows
+
+    # Rewrite the report with the updated table.
+    audit_df = pd.DataFrame(combined_rows)
+
+    report_path.write_text(
+        "\n".join(lines[:table_start]) + "\n"
+        + audit_df.to_markdown(index=False)
+        + "\n",
+        encoding="utf-8",
+    )
+
+
 def clean_orders(df):
     """
     Clean the raw orders DataFrame using the four steps
@@ -27,6 +86,7 @@ def clean_orders(df):
         })
 
     # Step 1: Remove exact duplicate rows, keeping the first.
+    record_step("Raw data", df)
     df = df.drop_duplicates(keep="first").copy()
     record_step("Step 1: Remove exact duplicates", df)
 
@@ -105,6 +165,7 @@ def split_train_test(cleaned):
 
     return train.copy(), test.copy()
 
+
 def flag_outliers(train, test):
     """
     Flag order-value outliers using IQR fences calculated
@@ -135,7 +196,28 @@ def flag_outliers(train, test):
     print("Training outliers flagged:", int(train["is_value_outlier"].sum()))
     print("Test outliers flagged:", int(test["is_value_outlier"].sum()))
 
+    missing_columns = [
+        "distance_km",
+        "prep_time_min",
+        "rider_load",
+        "weather",
+    ]
+
+    update_audit_report([
+        {
+            "Cleaning step": "Outlier flagging — training",
+            "Rows": len(train),
+            "Missing cells": int(train[missing_columns].isna().sum().sum()),
+        },
+        {
+            "Cleaning step": "Outlier flagging — test",
+            "Rows": len(test),
+            "Missing cells": int(test[missing_columns].isna().sum().sum()),
+        },
+    ])
+
     return train, test
+
 
 def save_train_test(train, test):
     """
@@ -174,7 +256,25 @@ def impute_train_test(train, test):
     # Confirm that no missing values remain.
     assert train.isna().sum().sum() == 0, "Missing values remain in training data."
     assert test.isna().sum().sum() == 0, "Missing values remain in test data."
+    missing_columns = [
+        "distance_km",
+        "prep_time_min",
+        "rider_load",
+        "weather",
+    ]
 
+    update_audit_report([
+        {
+            "Cleaning step": "Imputation — training",
+            "Rows": len(train),
+            "Missing cells": int(train[missing_columns].isna().sum().sum()),
+        },
+        {
+            "Cleaning step": "Imputation — test",
+            "Rows": len(test),
+            "Missing cells": int(test[missing_columns].isna().sum().sum()),
+        },
+    ])
     # Save separate imputed datasets.
     train.to_csv("data/train_imputed.csv", index=False)
     test.to_csv("data/test_imputed.csv", index=False)
