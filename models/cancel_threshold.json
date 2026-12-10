@@ -1,0 +1,555 @@
+{
+    "selected_threshold": 0.11,
+    "selection_method": "5-fold out-of-fold training probabilities",
+    "cost_function": "(120 * false_negatives + 15 * false_positives) / number_of_orders * 1000",
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15,
+    "threshold_comparison": [
+        {
+            "threshold": 0.05,
+            "false_negatives": 166,
+            "false_positives": 3573,
+            "cost_per_1000": 7683.423913043479
+        },
+        {
+            "threshold": 0.06,
+            "false_negatives": 201,
+            "false_positives": 2873,
+            "cost_per_1000": 7024.979096989966
+        },
+        {
+            "threshold": 0.07,
+            "false_negatives": 240,
+            "false_positives": 2366,
+            "cost_per_1000": 6719.272575250837
+        },
+        {
+            "threshold": 0.08,
+            "false_negatives": 264,
+            "false_positives": 1950,
+            "cost_per_1000": 6368.102006688963
+        },
+        {
+            "threshold": 0.09,
+            "false_negatives": 297,
+            "false_positives": 1658,
+            "cost_per_1000": 6324.205685618729
+        },
+        {
+            "threshold": 0.1,
+            "false_negatives": 324,
+            "false_positives": 1400,
+            "cost_per_1000": 6258.361204013378
+        },
+        {
+            "threshold": 0.11,
+            "false_negatives": 344,
+            "false_positives": 1189,
+            "cost_per_1000": 6178.407190635451
+        },
+        {
+            "threshold": 0.12,
+            "false_negatives": 369,
+            "false_positives": 1011,
+            "cost_per_1000": 6212.897157190636
+        },
+        {
+            "threshold": 0.13,
+            "false_negatives": 394,
+            "false_positives": 872,
+            "cost_per_1000": 6308.528428093646
+        },
+        {
+            "threshold": 0.14,
+            "false_negatives": 413,
+            "false_positives": 745,
+            "cost_per_1000": 6347.721571906354
+        },
+        {
+            "threshold": 0.15,
+            "false_negatives": 437,
+            "false_positives": 640,
+            "cost_per_1000": 6484.113712374582
+        },
+        {
+            "threshold": 0.16,
+            "false_negatives": 452,
+            "false_positives": 554,
+            "cost_per_1000": 6537.416387959866
+        },
+        {
+            "threshold": 0.17,
+            "false_negatives": 473,
+            "false_positives": 489,
+            "cost_per_1000": 6698.892140468227
+        },
+        {
+            "threshold": 0.18,
+            "false_negatives": 485,
+            "false_positives": 436,
+            "cost_per_1000": 6766.304347826087
+        },
+        {
+            "threshold": 0.19,
+            "false_negatives": 494,
+            "false_positives": 382,
+            "cost_per_1000": 6794.523411371238
+        },
+        {
+            "threshold": 0.2,
+            "false_negatives": 504,
+            "false_positives": 342,
+            "cost_per_1000": 6857.232441471572
+        },
+        {
+            "threshold": 0.21,
+            "false_negatives": 514,
+            "false_positives": 300,
+            "cost_per_1000": 6916.80602006689
+        },
+        {
+            "threshold": 0.22,
+            "false_negatives": 517,
+            "false_positives": 266,
+            "cost_per_1000": 6901.128762541805
+        },
+        {
+            "threshold": 0.23,
+            "false_negatives": 524,
+            "false_positives": 236,
+            "cost_per_1000": 6941.889632107023
+        },
+        {
+            "threshold": 0.24,
+            "false_negatives": 531,
+            "false_positives": 209,
+            "cost_per_1000": 6987.353678929765
+        },
+        {
+            "threshold": 0.25,
+            "false_negatives": 536,
+            "false_positives": 189,
+            "cost_per_1000": 7018.708193979933
+        },
+        {
+            "threshold": 0.26,
+            "false_negatives": 538,
+            "false_positives": 166,
+            "cost_per_1000": 7007.734113712375
+        },
+        {
+            "threshold": 0.27,
+            "false_negatives": 544,
+            "false_positives": 146,
+            "cost_per_1000": 7051.630434782608
+        },
+        {
+            "threshold": 0.28,
+            "false_negatives": 550,
+            "false_positives": 131,
+            "cost_per_1000": 7103.365384615385
+        },
+        {
+            "threshold": 0.29,
+            "false_negatives": 555,
+            "false_positives": 122,
+            "cost_per_1000": 7151.9648829431435
+        },
+        {
+            "threshold": 0.3,
+            "false_negatives": 559,
+            "false_positives": 116,
+            "cost_per_1000": 7192.7257525083605
+        },
+        {
+            "threshold": 0.31,
+            "false_negatives": 564,
+            "false_positives": 104,
+            "cost_per_1000": 7236.6220735785955
+        },
+        {
+            "threshold": 0.32,
+            "false_negatives": 569,
+            "false_positives": 93,
+            "cost_per_1000": 7282.086120401337
+        },
+        {
+            "threshold": 0.33,
+            "false_negatives": 573,
+            "false_positives": 85,
+            "cost_per_1000": 7319.711538461538
+        },
+        {
+            "threshold": 0.34,
+            "false_negatives": 574,
+            "false_positives": 80,
+            "cost_per_1000": 7324.414715719064
+        },
+        {
+            "threshold": 0.35,
+            "false_negatives": 577,
+            "false_positives": 74,
+            "cost_per_1000": 7352.633779264214
+        },
+        {
+            "threshold": 0.36,
+            "false_negatives": 582,
+            "false_positives": 66,
+            "cost_per_1000": 7402.801003344482
+        },
+        {
+            "threshold": 0.37,
+            "false_negatives": 585,
+            "false_positives": 58,
+            "cost_per_1000": 7427.884615384615
+        },
+        {
+            "threshold": 0.38,
+            "false_negatives": 590,
+            "false_positives": 52,
+            "cost_per_1000": 7481.1872909699
+        },
+        {
+            "threshold": 0.39,
+            "false_negatives": 592,
+            "false_positives": 46,
+            "cost_per_1000": 7496.864548494983
+        },
+        {
+            "threshold": 0.4,
+            "false_negatives": 596,
+            "false_positives": 43,
+            "cost_per_1000": 7542.3285953177265
+        },
+        {
+            "threshold": 0.41,
+            "false_negatives": 600,
+            "false_positives": 38,
+            "cost_per_1000": 7584.657190635451
+        },
+        {
+            "threshold": 0.42,
+            "false_negatives": 601,
+            "false_positives": 36,
+            "cost_per_1000": 7594.063545150502
+        },
+        {
+            "threshold": 0.43,
+            "false_negatives": 604,
+            "false_positives": 35,
+            "cost_per_1000": 7630.121237458195
+        },
+        {
+            "threshold": 0.44,
+            "false_negatives": 606,
+            "false_positives": 32,
+            "cost_per_1000": 7650.501672240803
+        },
+        {
+            "threshold": 0.45,
+            "false_negatives": 606,
+            "false_positives": 31,
+            "cost_per_1000": 7648.933946488294
+        },
+        {
+            "threshold": 0.46,
+            "false_negatives": 611,
+            "false_positives": 28,
+            "cost_per_1000": 7706.939799331104
+        },
+        {
+            "threshold": 0.47,
+            "false_negatives": 611,
+            "false_positives": 25,
+            "cost_per_1000": 7702.2366220735785
+        },
+        {
+            "threshold": 0.48,
+            "false_negatives": 612,
+            "false_positives": 25,
+            "cost_per_1000": 7714.778428093646
+        },
+        {
+            "threshold": 0.49,
+            "false_negatives": 613,
+            "false_positives": 22,
+            "cost_per_1000": 7722.6170568561865
+        },
+        {
+            "threshold": 0.5,
+            "false_negatives": 614,
+            "false_positives": 20,
+            "cost_per_1000": 7732.023411371238
+        },
+        {
+            "threshold": 0.51,
+            "false_negatives": 616,
+            "false_positives": 19,
+            "cost_per_1000": 7755.539297658863
+        },
+        {
+            "threshold": 0.52,
+            "false_negatives": 617,
+            "false_positives": 16,
+            "cost_per_1000": 7763.3779264214045
+        },
+        {
+            "threshold": 0.53,
+            "false_negatives": 617,
+            "false_positives": 14,
+            "cost_per_1000": 7760.242474916387
+        },
+        {
+            "threshold": 0.54,
+            "false_negatives": 618,
+            "false_positives": 11,
+            "cost_per_1000": 7768.08110367893
+        },
+        {
+            "threshold": 0.55,
+            "false_negatives": 619,
+            "false_positives": 11,
+            "cost_per_1000": 7780.622909698996
+        },
+        {
+            "threshold": 0.56,
+            "false_negatives": 619,
+            "false_positives": 11,
+            "cost_per_1000": 7780.622909698996
+        },
+        {
+            "threshold": 0.57,
+            "false_negatives": 619,
+            "false_positives": 10,
+            "cost_per_1000": 7779.055183946488
+        },
+        {
+            "threshold": 0.58,
+            "false_negatives": 620,
+            "false_positives": 9,
+            "cost_per_1000": 7790.029264214047
+        },
+        {
+            "threshold": 0.59,
+            "false_negatives": 620,
+            "false_positives": 8,
+            "cost_per_1000": 7788.461538461538
+        },
+        {
+            "threshold": 0.6,
+            "false_negatives": 620,
+            "false_positives": 7,
+            "cost_per_1000": 7786.89381270903
+        },
+        {
+            "threshold": 0.61,
+            "false_negatives": 620,
+            "false_positives": 6,
+            "cost_per_1000": 7785.326086956521
+        },
+        {
+            "threshold": 0.62,
+            "false_negatives": 620,
+            "false_positives": 5,
+            "cost_per_1000": 7783.758361204013
+        },
+        {
+            "threshold": 0.63,
+            "false_negatives": 621,
+            "false_positives": 5,
+            "cost_per_1000": 7796.300167224081
+        },
+        {
+            "threshold": 0.64,
+            "false_negatives": 623,
+            "false_positives": 4,
+            "cost_per_1000": 7819.816053511706
+        },
+        {
+            "threshold": 0.65,
+            "false_negatives": 623,
+            "false_positives": 3,
+            "cost_per_1000": 7818.248327759197
+        },
+        {
+            "threshold": 0.66,
+            "false_negatives": 623,
+            "false_positives": 3,
+            "cost_per_1000": 7818.248327759197
+        },
+        {
+            "threshold": 0.67,
+            "false_negatives": 623,
+            "false_positives": 3,
+            "cost_per_1000": 7818.248327759197
+        },
+        {
+            "threshold": 0.68,
+            "false_negatives": 623,
+            "false_positives": 3,
+            "cost_per_1000": 7818.248327759197
+        },
+        {
+            "threshold": 0.69,
+            "false_negatives": 623,
+            "false_positives": 3,
+            "cost_per_1000": 7818.248327759197
+        },
+        {
+            "threshold": 0.7,
+            "false_negatives": 624,
+            "false_positives": 3,
+            "cost_per_1000": 7830.790133779265
+        },
+        {
+            "threshold": 0.71,
+            "false_negatives": 624,
+            "false_positives": 3,
+            "cost_per_1000": 7830.790133779265
+        },
+        {
+            "threshold": 0.72,
+            "false_negatives": 624,
+            "false_positives": 3,
+            "cost_per_1000": 7830.790133779265
+        },
+        {
+            "threshold": 0.73,
+            "false_negatives": 624,
+            "false_positives": 2,
+            "cost_per_1000": 7829.222408026756
+        },
+        {
+            "threshold": 0.74,
+            "false_negatives": 624,
+            "false_positives": 0,
+            "cost_per_1000": 7826.086956521739
+        },
+        {
+            "threshold": 0.75,
+            "false_negatives": 624,
+            "false_positives": 0,
+            "cost_per_1000": 7826.086956521739
+        },
+        {
+            "threshold": 0.76,
+            "false_negatives": 624,
+            "false_positives": 0,
+            "cost_per_1000": 7826.086956521739
+        },
+        {
+            "threshold": 0.77,
+            "false_negatives": 625,
+            "false_positives": 0,
+            "cost_per_1000": 7838.628762541805
+        },
+        {
+            "threshold": 0.78,
+            "false_negatives": 625,
+            "false_positives": 0,
+            "cost_per_1000": 7838.628762541805
+        },
+        {
+            "threshold": 0.79,
+            "false_negatives": 625,
+            "false_positives": 0,
+            "cost_per_1000": 7838.628762541805
+        },
+        {
+            "threshold": 0.8,
+            "false_negatives": 625,
+            "false_positives": 0,
+            "cost_per_1000": 7838.628762541805
+        },
+        {
+            "threshold": 0.81,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.82,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.83,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.84,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.85,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.86,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.87,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.88,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.89,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.9,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.91,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.92,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.93,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.94,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        },
+        {
+            "threshold": 0.95,
+            "false_negatives": 626,
+            "false_positives": 0,
+            "cost_per_1000": 7851.170568561873
+        }
+    ]
+}
