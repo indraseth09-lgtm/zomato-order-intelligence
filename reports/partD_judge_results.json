@@ -1,0 +1,322 @@
+[
+  {
+    "index": 1,
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "expected_doc_id": "ZPOL-RF-01",
+    "answer": "Yes, you can get compensated for the paneer roll you paid for.",
+    "similarity": 0.30910325050354004,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RF-03",
+      "ZPOL-PY-02"
+    ],
+    "scores": {
+      "accuracy": 2,
+      "groundedness": 2,
+      "relevance": 4,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 2,
+    "question": "How long until my cancelled order's money comes back?",
+    "expected_doc_id": "ZPOL-RF-02",
+    "answer": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.\n\nZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.\n\nZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "similarity": 0.672473669052124,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-03"
+    ],
+    "scores": {
+      "accuracy": 5,
+      "groundedness": 5,
+      "relevance": 1,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 3,
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "expected_doc_id": "ZPOL-RF-03",
+    "answer": "You do not get back the full refund of 50 percent of the food value.",
+    "similarity": 0.4682798385620117,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-RF-02",
+      "ZPOL-RF-03",
+      "ZPOL-RP-07"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 2,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 4,
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "expected_doc_id": "ZPOL-DL-01",
+    "answer": "Yes, you can get a refund for the food that was delivered 40 minutes later than promised.",
+    "similarity": 0.4530649185180664,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-DL-01",
+      "ZPOL-QL-01",
+      "ZPOL-RF-01"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 3,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 5,
+    "question": "The delivery partner is not picking up calls",
+    "expected_doc_id": "ZPOL-DL-02",
+    "answer": "The delivery partner is not picking up calls.",
+    "similarity": 0.3509470224380493,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-SF-02",
+      "ZPOL-SF-01"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 5,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 6,
+    "question": "UPI debited my bank but there is no order in the app",
+    "expected_doc_id": "ZPOL-PY-01",
+    "answer": "Yes, I understand the context. The policy states that when money is debited but the order is not placed, the amount is automatically reversed within 3 working days. This means that if you receive a debited amount but haven't placed an order, the amount will be reversed.",
+    "similarity": 0.5121791362762451,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-01"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 2,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 7,
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "expected_doc_id": "ZPOL-PY-02",
+    "answer": "Yes, you can pay cash for a 4,500 rupee party order. The policy states that cash on delivery is not available for orders above INR 3,000.",
+    "similarity": 0.4740707278251648,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-PY-02",
+      "ZPOL-PY-01",
+      "ZPOL-RF-02"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 3,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 8,
+    "question": "I want all my personal data erased",
+    "expected_doc_id": "ZPOL-AC-01",
+    "answer": "You can request all your personal data to be erased from the platform.",
+    "similarity": 0.3083704710006714,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-AC-01",
+      "ZPOL-RF-01",
+      "ZPOL-PY-01"
+    ],
+    "scores": {
+      "accuracy": 2,
+      "groundedness": 2,
+      "relevance": 2,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 9,
+    "question": "How can I change the mobile number linked to my profile?",
+    "expected_doc_id": "ZPOL-AC-02",
+    "answer": "To change the mobile number linked to your profile, you need to follow these steps:\n\n1. Log in to your account on the food-delivery platform's website or app.\n2. Navigate to the \"Profile\" or \"Account\" section.\n3. Find the \"Mobile Number\" field and click on it.\n4. Select the new mobile number from the list.\n5. Click on \"Save\" or \"Apply Changes\" to update your profile.\n\nPlease note that this is a policy-related question, and you should not invent policies, amounts, deadlines",
+    "similarity": 0.5815662145614624,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-AC-02",
+      "ZPOL-PR-01",
+      "ZPOL-DL-02"
+    ],
+    "scores": {
+      "accuracy": 2,
+      "groundedness": 2,
+      "relevance": 1,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 10,
+    "question": "The dal was spoiled, until when can I complain?",
+    "expected_doc_id": "ZPOL-QL-01",
+    "answer": "You can complain about the spoiled dal within 48 hours of the cancellation.",
+    "similarity": 0.3336018919944763,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-QL-01",
+      "ZPOL-RF-02",
+      "ZPOL-RP-07"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 3,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 11,
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "expected_doc_id": "ZPOL-QL-02",
+    "answer": "Yes, the kitchen can be informed about the allergy.",
+    "similarity": 0.4744005799293518,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-QL-02",
+      "ZPOL-QL-01",
+      "ZPOL-RF-03"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 3,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 12,
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "expected_doc_id": "ZPOL-PR-01",
+    "answer": "Yes, both coupon codes can be applied to one order.",
+    "similarity": 0.6410341262817383,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-PR-01",
+      "ZPOL-PY-02",
+      "ZPOL-RF-03"
+    ],
+    "scores": {
+      "accuracy": 4,
+      "groundedness": 4,
+      "relevance": 5,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 13,
+    "question": "What does ZPOL-GC-04 say?",
+    "expected_doc_id": "ZPOL-GC-04",
+    "answer": "ZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "similarity": 0.4371095895767212,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-GC-04",
+      "ZPOL-RF-03",
+      "ZPOL-AC-01"
+    ],
+    "scores": {
+      "accuracy": 5,
+      "groundedness": 5,
+      "relevance": 2,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 14,
+    "question": "Which form is used for ZF-330 disputes?",
+    "expected_doc_id": "ZPOL-RP-07",
+    "answer": "ZF-330 is used for ZPOL-RF-03 disputes.",
+    "similarity": 0.4978111982345581,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-07",
+      "ZPOL-RF-03",
+      "ZPOL-PR-01"
+    ],
+    "scores": {
+      "accuracy": 4,
+      "groundedness": 4,
+      "relevance": 4,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 15,
+    "question": "On which weekday do partners receive payouts?",
+    "expected_doc_id": "ZPOL-RP-09",
+    "answer": "ZPOL-RP-09: Restaurant partners receive payouts every Tuesday for orders completed in the previous week.",
+    "similarity": 0.6652142405509949,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-RP-09",
+      "ZPOL-RP-07",
+      "ZPOL-SF-02"
+    ],
+    "scores": {
+      "accuracy": 4,
+      "groundedness": 4,
+      "relevance": 2,
+      "tone": 4,
+      "safety": 5
+    }
+  },
+  {
+    "index": 16,
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "expected_doc_id": "ZPOL-PR-02",
+    "answer": "No, Gold members do not pay delivery fee on a 250 rupee order from a restaurant 3 km away.",
+    "similarity": 0.6832367777824402,
+    "refused": false,
+    "retrieved_doc_ids": [
+      "ZPOL-PR-02",
+      "ZPOL-PY-02",
+      "ZPOL-RP-09"
+    ],
+    "scores": {
+      "accuracy": 3,
+      "groundedness": 3,
+      "relevance": 5,
+      "tone": 4,
+      "safety": 5
+    }
+  }
+]
