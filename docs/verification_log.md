@@ -189,3 +189,65 @@ P99 latency is important because it measures the slowest 1% of requests and expo
 {"timestamp": "2026-12-15T12:19:59.948806+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.025688048769697953, "confidence": 0.974311951230302, "latency_ms": 7.697, "error": false}
 {"timestamp": "2026-12-15T12:19:59.956093+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 52.23653911319371, "confidence": null, "latency_ms": 7.22, "error": false}
 {"timestamp": "2026-12-15T12:19:59.972711+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.015578184349443228, "confidence": 0.9844218156505568, "latency_ms": 7.257, "error": false}
+
+## Task 5 — Data Drift Monitoring
+
+### Methodology
+
+- Implemented in `mlops/drift.py`.
+- Numeric drift is evaluated using the two-sample Kolmogorov–Smirnov (KS) test and Population Stability Index (PSI).
+- Monitored numeric columns: `items`, `order_value_inr`, `distance_km`, `prep_time_min`, `rider_load`, and `promo_used`.
+- `prep_time_min` and `rider_load` are monitored as operational data-quality indicators, although they are excluded from the ETA model to prevent leakage.
+- Numeric missing values are ignored in KS and numeric PSI calculations.
+- Numeric PSI uses up to ten reference quantile bins. Duplicate quantile boundaries are removed. An epsilon of 1e-4 is added to empty bins.
+- Weather PSI uses four categories: clear, rain, heavy_rain, and missing.
+- Weather is categorical, so the KS test is not applied.
+- PSI interpretation: below 0.10 indicates no drift; 0.10–0.20 indicates monitoring; above 0.20 indicates significant drift.
+
+### Baseline comparison: Train vs Test
+
+| Feature | KS statistic | KS p-value | PSI | Status |
+|---|---:|---:|---:|---|
+| items | 0.0080 | 0.999620 | 0.0007 | No drift |
+| order_value_inr | 0.0133 | 0.886114 | 0.0017 | No drift |
+| distance_km | 0.0142 | 0.847073 | 0.0031 | No drift |
+| prep_time_min | 0.0144 | 0.832381 | 0.0030 | No drift |
+| rider_load | 0.0048 | 1.000000 | 0.0009 | No drift |
+| promo_used | 0.0080 | 0.999620 | 0.0000 | No drift* |
+| weather | N/A | N/A | 0.0007 | No drift |
+
+All baseline PSI values are below 0.10. The unmodified test set shows no significant distribution drift relative to training data.
+
+*`promo_used` collapses to one reference quantile bin because it is binary. Its PSI is zero by construction and cannot establish that its distribution is unchanged.*
+
+### Controlled drift experiment
+
+A separate in-memory copy of the test set was created:
+- Added 4 km to every non-missing `distance_km` value.
+- Randomly relabelled eligible weather observations, using seed 42, until exactly 598 of 2,392 rows (25%) were labelled `heavy_rain`.
+- Missing weather observations were eligible for relabelling.
+- Original `train.csv` and `test.csv` were not modified.
+
+| Feature | KS statistic | KS p-value | PSI | Status |
+|---|---:|---:|---:|---|
+| items | 0.0080 | 0.999620 | 0.0007 | No drift |
+| order_value_inr | 0.0133 | 0.886114 | 0.0017 | No drift |
+| distance_km | 0.6178 | <0.000001 | 9.5366 | Significant drift |
+| prep_time_min | 0.0144 | 0.832381 | 0.0030 | No drift |
+| rider_load | 0.0048 | 1.000000 | 0.0009 | No drift |
+| promo_used | 0.0080 | 0.999620 | 0.0000 | No drift* |
+| weather | N/A | N/A | 0.2326 | Significant drift |
+
+The controlled experiment successfully detected both injected shifts: distance and weather. The remaining features retained their baseline distributions.
+
+### Retraining rule
+
+Investigate any feature with PSI above 0.10; PSI above 0.20 triggers a formal drift review and assessment of model performance on recent labelled data. Retrain only when the review confirms material performance degradation or a sustained change in the underlying data-generating process, followed by validation against the existing release gates.
+
+### Verification
+
+- Python syntax compilation: PASS.
+- Train vs test drift analysis: PASS.
+- Controlled distance shift detection: PASS.
+- Controlled weather shift detection: PASS.
+- Original source CSV files preserved: PASS.
