@@ -205,16 +205,15 @@ P99 latency is important because it measures the slowest 1% of requests and expo
 - PSI interpretation: below 0.10 indicates no drift; 0.10–0.20 indicates monitoring; above 0.20 indicates significant drift.
 
 ### Baseline comparison: Train vs Test
-
-| Feature | KS statistic | KS p-value | PSI | Status |
-|---|---:|---:|---:|---|
-| items | 0.0080 | 0.999620 | 0.0007 | No drift |
-| order_value_inr | 0.0133 | 0.886114 | 0.0017 | No drift |
-| distance_km | 0.0142 | 0.847073 | 0.0031 | No drift |
-| prep_time_min | 0.0144 | 0.832381 | 0.0030 | No drift |
-| rider_load | 0.0048 | 1.000000 | 0.0009 | No drift |
-| promo_used | 0.0080 | 0.999620 | 0.0000 | No drift* |
-| weather | N/A | N/A | 0.0007 | No drift |
+| Feature | Reference bins | KS statistic | KS p-value | PSI | Status |
+|---|---:|---:|---:|---:|---|
+| items | 6 | 0.0080 | 0.999620 | 0.0007 | No drift |
+| order_value_inr | 10 | 0.0133 | 0.886114 | 0.0017 | No drift |
+| distance_km | 10 | 0.0142 | 0.847073 | 0.0031 | No drift |
+| prep_time_min (not a model feature) | 10 | 0.0144 | 0.832381 | 0.0030 | No drift |
+| rider_load (not a model feature) | 5 | 0.0048 | 1.000000 | 0.0009 | No drift |
+| promo_used | 1 | 0.0080 | 0.999620 | 0.0000 | No drift* |
+| weather | 4 categories | N/A | N/A | 0.0007 | No drift |
 
 All baseline PSI values are below 0.10. The unmodified test set shows no significant distribution drift relative to training data.
 
@@ -228,16 +227,15 @@ A separate in-memory copy of the test set was created:
 - Missing weather observations were eligible for relabelling.
 - Original `train.csv` and `test.csv` were not modified.
 
-| Feature | KS statistic | KS p-value | PSI | Status |
-|---|---:|---:|---:|---|
-| items | 0.0080 | 0.999620 | 0.0007 | No drift |
-| order_value_inr | 0.0133 | 0.886114 | 0.0017 | No drift |
-| distance_km | 0.6178 | <0.000001 | 9.5366 | Significant drift |
-| prep_time_min | 0.0144 | 0.832381 | 0.0030 | No drift |
-| rider_load | 0.0048 | 1.000000 | 0.0009 | No drift |
-| promo_used | 0.0080 | 0.999620 | 0.0000 | No drift* |
-| weather | N/A | N/A | 0.2326 | Significant drift |
-
+| Feature | Reference bins | KS statistic | KS p-value | PSI | Status |
+|---|---:|---:|---:|---:|---|
+| items | 6 | 0.0080 | 0.999620 | 0.0007 | No drift |
+| order_value_inr | 10 | 0.0133 | 0.886114 | 0.0017 | No drift |
+| distance_km | 10 | 0.6178 | <0.000001 | 9.5366 | Significant drift |
+| prep_time_min (not a model feature) | 10 | 0.0144 | 0.832381 | 0.0030 | No drift |
+| rider_load (not a model feature) | 5 | 0.0048 | 1.000000 | 0.0009 | No drift |
+| promo_used | 1 | 0.0080 | 0.999620 | 0.0000 | No drift* |
+| weather | 4 categories | N/A | N/A | 0.2326 | Significant drift |
 The controlled experiment successfully detected both injected shifts: distance and weather. The remaining features retained their baseline distributions.
 
 ### Retraining rule
