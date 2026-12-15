@@ -70,3 +70,122 @@ ALL API CHECKS PASSED
 ```
 
 A Hugging Face unauthenticated-request warning appeared during local support-model loading. The models loaded successfully and all tests passed. No API token was configured or stored.
+## Part E — Task 2: Packaging and local serving
+
+**Date:** 15 December 2026
+
+### Packaging files
+
+- Root-level `Dockerfile` created.
+- Uses `python:3.12-slim`.
+- Installs dependencies before copying application code.
+- Uses the PyTorch CPU package index to avoid CUDA dependencies.
+- Exposes port 8000 and starts the application using Uvicorn.
+- Root-level `.dockerignore` created to exclude virtual environments, Git files, notebooks, experiments, Chroma storage and logs.
+- Runtime `data/` and `models/` directories remain included in the Docker build context.
+
+### Docker availability
+
+- `docker --version` was attempted.
+- Docker was unavailable: PowerShell reported that `docker` was not recognised as a command.
+- Docker image build and container execution could therefore not be tested in this environment.
+
+### Local Uvicorn verification
+
+Command:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+## Task 3 — Automated Release Gates
+
+Implemented `mlops/pipeline_gates.py` with three release gates:
+
+1. **Data quality:** checks missing values after pipeline imputation, expected raw and transformed feature counts, binary cancellation labels, constant features, and minimum minority-class share.
+2. **Model performance:** requires ETA RMSE improvement of at least 30% over the median baseline, cancellation PR-AUC of at least twice the positive-class share, and finite cancellation probabilities.
+3. **Prediction outputs:** requires finite, positive ETA predictions and binary cancellation labels.
+
+The minority-class floor defaults to 5% and is configurable using `--min-minority-share`. This is a practical, adjustable guardrail rather than a balanced-class requirement: cancellations are naturally less frequent than successful orders.
+
+### Passing verification
+
+Command:
+`python mlops/pipeline_gates.py`
+
+Results:
+- Data quality: PASS; zero missing values after imputation; 19 raw features and 30 transformed features; no constant features; minority share 6.5426%.
+- Model performance: PASS; ETA RMSE 6.1114 versus baseline 14.8452, a 58.83% improvement; cancellation PR-AUC 0.2553 versus minimum 0.1313; zero non-finite probabilities.
+- Prediction outputs: PASS; 2,392/2,392 ETA predictions finite and positive; cancellation labels `[0, 1]`.
+- Final result: `ALL RELEASE GATES PASSED`.
+
+### Deliberate failure verification
+
+Command:
+`python mlops/pipeline_gates.py --self-test-failure`
+
+The self-test injects a constant `items` feature into an in-memory feature copy. The data-quality gate correctly reported `Constant features: ['items']`; the model and output gates still ran and passed.
+
+Final result: `RELEASE GATE FAILURE — DO NOT RELEASE`.
+
+Exit code: `1` (verified).
+
+The deliberate failure test did not modify the source CSV files or saved model artifacts.
+
+## Task 4 — Structured Logging and Monitoring
+
+### Structured prediction logging
+
+- Prediction records are appended as JSON Lines to `logs/predictions.jsonl`.
+- Each record includes a UTC timestamp, endpoint, model version, prediction, confidence, latency in milliseconds, and error status.
+- Raw request bodies, customer identifiers, personal data, and API keys are not logged.
+- ETA confidence is null because the ETA model does not produce a calibrated uncertainty estimate.
+- Cancellation confidence is calculated as `max(p, 1 - p)`.
+
+### Monitoring metrics
+
+A separate monitoring test sent 200 simulated prediction requests through FastAPI TestClient: 100 ETA requests and 100 cancellation-risk requests.
+
+| Metric | Result |
+|---|---:|
+| Successful predictions | 200 |
+| Errors | 0 |
+| Cancellation flag share (last 100) | 21% |
+| Latency observations | 200 |
+| P50 latency | 9.375 ms |
+| P95 latency | 13.779 ms |
+| P99 latency | 14.170 ms |
+| Maximum latency | 48.138 ms |
+
+P99 latency is important because it measures the slowest 1% of requests and exposes tail-latency problems that an average can conceal.
+
+### Verification
+
+- API acceptance tests: PASS.
+- Structured JSONL logging: PASS.
+- Monitoring endpoint: PASS.
+- 200 simulated prediction requests: PASS.
+- Error count: 0.
+- Twenty sample JSONL records are included below.
+
+### Sample prediction logs
+
+{"timestamp": "2026-12-15T12:19:59.750262+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 68.36255168390457, "confidence": null, "latency_ms": 9.634, "error": false}
+{"timestamp": "2026-12-15T12:19:59.755108+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.051728884650076995, "confidence": 0.948271115349923, "latency_ms": 8.352, "error": false}
+{"timestamp": "2026-12-15T12:19:59.777195+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 57.70289394458557, "confidence": null, "latency_ms": 11.065, "error": false}
+{"timestamp": "2026-12-15T12:19:59.789613+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.16652905505706114, "confidence": 0.8334709449429388, "latency_ms": 10.981, "error": false}
+{"timestamp": "2026-12-15T12:19:59.804342+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 62.49220953495772, "confidence": null, "latency_ms": 9.842, "error": false}
+{"timestamp": "2026-12-15T12:19:59.819226+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.033644151764024806, "confidence": 0.9663558482359752, "latency_ms": 11.006, "error": false}
+{"timestamp": "2026-12-15T12:19:59.831036+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 65.2715847506311, "confidence": null, "latency_ms": 9.688, "error": false}
+{"timestamp": "2026-12-15T12:19:59.843018+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.3687024970918008, "confidence": 0.6312975029081992, "latency_ms": 9.029, "error": false}
+{"timestamp": "2026-12-15T12:19:59.855045+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 57.84414862763671, "confidence": null, "latency_ms": 9.617, "error": false}
+{"timestamp": "2026-12-15T12:19:59.867130+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.10959804536283592, "confidence": 0.8904019546371641, "latency_ms": 9.368, "error": false}
+{"timestamp": "2026-12-15T12:19:59.880809+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 54.54762642059152, "confidence": null, "latency_ms": 10.784, "error": false}
+{"timestamp": "2026-12-15T12:19:59.892449+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.061716923550735575, "confidence": 0.9382830764492645, "latency_ms": 9.144, "error": false}
+{"timestamp": "2026-12-15T12:19:59.902896+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 30.46151591661729, "confidence": null, "latency_ms": 8.061, "error": false}
+{"timestamp": "2026-12-15T12:19:59.906817+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.01993388543942286, "confidence": 0.9800661145605771, "latency_ms": 7.708, "error": false}
+{"timestamp": "2026-12-15T12:19:59.921223+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 55.54849162440102, "confidence": null, "latency_ms": 7.623, "error": false}
+{"timestamp": "2026-12-15T12:19:59.933087+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.08528449976644942, "confidence": 0.9147155002335505, "latency_ms": 7.667, "error": false}
+{"timestamp": "2026-12-15T12:19:59.933087+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 39.652441967719916, "confidence": null, "latency_ms": 7.35, "error": false}
+{"timestamp": "2026-12-15T12:19:59.948806+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.025688048769697953, "confidence": 0.974311951230302, "latency_ms": 7.697, "error": false}
+{"timestamp": "2026-12-15T12:19:59.956093+00:00", "endpoint": "/predict/eta", "model_version": "eta-v1", "prediction": 52.23653911319371, "confidence": null, "latency_ms": 7.22, "error": false}
+{"timestamp": "2026-12-15T12:19:59.972711+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-risk-v1", "prediction": 0.015578184349443228, "confidence": 0.9844218156505568, "latency_ms": 7.257, "error": false}

@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.vscode/
+.ipynb_checkpoints/
+notebooks/
+experiments/
+chroma_store/
+logs/
+*.log

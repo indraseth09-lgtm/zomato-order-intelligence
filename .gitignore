@@ -21,3 +21,5 @@ Thumbs.db
 
 # Local vector database
 chroma_store/
+# Runtime prediction logs
+logs/

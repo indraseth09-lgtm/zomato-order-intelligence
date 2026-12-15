@@ -1,10 +1,12 @@
 
 import json
 import sys
+import time
 from datetime import datetime
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
+from mlops.monitoring import monitor
 
 import joblib
 import pandas as pd
@@ -119,13 +121,38 @@ def info(request: Request):
             },
         }
     }
-
-
+@app.get("/monitoring")
+def monitoring_metrics():
+    return monitor.snapshot()
 @app.post("/predict/eta")
 def predict_eta(payload: OrderRequest, request: Request):
-    model_input = make_model_input(payload)
-    prediction = float(
-        request.app.state.eta_pipeline.predict(model_input)[0]
+    start_time = time.perf_counter()
+
+    try:
+        model_input = make_model_input(payload)
+        prediction = float(
+            request.app.state.eta_pipeline.predict(model_input)[0]
+        )
+    except Exception:
+        latency_ms = (time.perf_counter() - start_time) * 1000
+        monitor.record_prediction(
+            endpoint="/predict/eta",
+            model_version=ETA_VERSION,
+            prediction=None,
+            confidence=None,
+            latency_ms=latency_ms,
+            error=True,
+        )
+        raise
+
+    latency_ms = (time.perf_counter() - start_time) * 1000
+
+    monitor.record_prediction(
+        endpoint="/predict/eta",
+        model_version=ETA_VERSION,
+        prediction=prediction,
+        confidence=None,
+        latency_ms=latency_ms,
     )
 
     return {
@@ -135,25 +162,52 @@ def predict_eta(payload: OrderRequest, request: Request):
 
 
 @app.post("/predict/cancel-risk")
+@app.post("/predict/cancel-risk")
 def predict_cancel_risk(payload: OrderRequest, request: Request):
-    model_input = make_model_input(payload)
+    start_time = time.perf_counter()
 
-    probability = float(
-        request.app.state.cancel_pipeline.predict_proba(
-            model_input
-        )[0, 1]
+    try:
+        model_input = make_model_input(payload)
+
+        probability = float(
+            request.app.state.cancel_pipeline.predict_proba(
+                model_input
+            )[0, 1]
+        )
+
+        threshold = request.app.state.cancel_threshold
+        flag = int(probability >= threshold)
+        confidence = max(probability, 1 - probability)
+
+    except Exception:
+        latency_ms = (time.perf_counter() - start_time) * 1000
+        monitor.record_prediction(
+            endpoint="/predict/cancel-risk",
+            model_version=CANCEL_VERSION,
+            prediction=None,
+            confidence=None,
+            latency_ms=latency_ms,
+            error=True,
+        )
+        raise
+
+    latency_ms = (time.perf_counter() - start_time) * 1000
+
+    monitor.record_prediction(
+        endpoint="/predict/cancel-risk",
+        model_version=CANCEL_VERSION,
+        prediction=probability,
+        confidence=confidence,
+        latency_ms=latency_ms,
+        cancel_flag=flag,
     )
-
-    threshold = request.app.state.cancel_threshold
 
     return {
         "cancel_probability": probability,
-        "flag": int(probability >= threshold),
+        "flag": flag,
         "threshold": threshold,
         "model_version": CANCEL_VERSION,
     }
-
-
 @app.post("/support/ask")
 def support_ask(payload: SupportRequest, request: Request):
     question = payload.question.strip()
