@@ -102,7 +102,7 @@ Command:
 Implemented `mlops/pipeline_gates.py` with three release gates:
 
 1. **Data quality:** checks missing values after pipeline imputation, expected raw and transformed feature counts, binary cancellation labels, constant features, and minimum minority-class share.
-2. **Model performance:** requires ETA RMSE improvement of at least 30% over the median baseline, cancellation PR-AUC of at least twice the positive-class share, and finite cancellation probabilities.
+2. Model performance: requires ETA RMSE improvement of at least 30% over the training-mean baseline, cancellation PR-AUC of at least twice the positive-class share, and finite cancellation probabilities.
 3. **Prediction outputs:** requires finite, positive ETA predictions and binary cancellation labels.
 
 The minority-class floor defaults to 5% and is configurable using `--min-minority-share`. This is a practical, adjustable guardrail rather than a balanced-class requirement: cancellations are naturally less frequent than successful orders.
@@ -114,7 +114,7 @@ Command:
 
 Results:
 - Data quality: PASS; zero missing values after imputation; 19 raw features and 30 transformed features; no constant features; minority share 6.5426%.
-- Model performance: PASS; ETA RMSE 6.1114 versus baseline 14.8452, a 58.83% improvement; cancellation PR-AUC 0.2553 versus minimum 0.1313; zero non-finite probabilities.
+- Model performance: PASS; ETA RMSE 6.1114 versus baseline 14.7496, a 58.57% improvement; cancellation PR-AUC 0.2553 versus minimum 0.1309; zero non-finite probabilities.
 - Prediction outputs: PASS; 2,392/2,392 ETA predictions finite and positive; cancellation labels `[0, 1]`.
 - Final result: `ALL RELEASE GATES PASSED`.
 

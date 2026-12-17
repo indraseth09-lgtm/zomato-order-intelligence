@@ -96,8 +96,8 @@ def model_gate(train, test, eta_pipeline, cancel_pipeline):
     ) ** 0.5
 
     baseline_prediction = np.full(
-        len(test), train["delivery_time_min"].median()
-    )
+    len(test), train["delivery_time_min"].mean()
+)
     baseline_rmse = mean_squared_error(
         test["delivery_time_min"], baseline_prediction
     ) ** 0.5
@@ -106,7 +106,7 @@ def model_gate(train, test, eta_pipeline, cancel_pipeline):
 
     probabilities = cancel_pipeline.predict_proba(test)[:, 1]
     pr_auc = average_precision_score(test["cancelled"], probabilities)
-    positive_share = test["cancelled"].mean()
+    positive_share = train["cancelled"].mean()
 
     checks = [
         (
