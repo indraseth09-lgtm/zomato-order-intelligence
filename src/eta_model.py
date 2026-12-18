@@ -719,7 +719,7 @@ if __name__ == "__main__":
 
     evaluate_knn(fit_df)
 
-    evaluate_regularization(fit_df)
+    regularization_results = evaluate_regularization(fit_df)
 
     inspect_lasso_coefficients(fit_df)
     evaluate_random_forest(
@@ -740,7 +740,7 @@ if __name__ == "__main__":
         "Lasso": Lasso(alpha=0.01),
         "ElasticNet": ElasticNet(alpha=0.001),
     }
-
+    lasso_validation_rmse = None
     for model_name, estimator in regularized_models.items():
         pipeline = make_eta_pipeline(
             estimator,
@@ -761,7 +761,8 @@ if __name__ == "__main__":
             y_validation,
             predictions,
         )
-
+        if model_name == "Lasso":
+            lasso_validation_rmse = metrics["rmse"]
         print(f"\n{model_name}:")
         print(metrics)
     ridge_search, ridge_metrics = run_ridge_grid_search(
@@ -858,7 +859,10 @@ if __name__ == "__main__":
         "Test RMSE reduction: "
         f"{(1 - final_test_metrics['rmse'] / baseline_test_rmse) * 100:.2f}%"
     )
-
+    lasso_cv = regularization_results.loc[
+        (regularization_results["model"] == "Lasso")
+        & np.isclose(regularization_results["alpha"], 0.01)
+    ].iloc[0]
     # Record the single FINAL experiment row.
     final_row = {
         "run_id": "FINAL",
@@ -867,9 +871,9 @@ if __name__ == "__main__":
             TRAIN_PATH.read_bytes()
         ).hexdigest(),
         "params_json": json.dumps({"model__alpha": 0.01}),
-        "cv_rmse_mean": 5.994344,
-        "cv_rmse_std": 0.147120,
-        "val_rmse": 6.014738,
+        "cv_rmse_mean": lasso_cv["mean_cv_rmse"],
+        "cv_rmse_std": lasso_cv["std_cv_rmse"],
+        "val_rmse": lasso_validation_rmse,
         "test_rmse": final_test_metrics["rmse"],
         "test_mae": final_test_metrics["mae"],
         "test_r2": final_test_metrics["r2"],
