@@ -193,21 +193,23 @@ Do not automatically cancel orders, deny service, or impose penalties based sole
 
 ### 2.8 `help_center.json`
 
+The file contains 18 synthetic help-centre records. Each record has two keys.
+
 | Key | Classification | Decision and rationale |
 |---|---|---|
-| `value` | Non-identifying | Container key holding synthetic help-centre records; does not identify an individual. |
-| `doc_id` | Non-identifying | Identifies a synthetic help-centre document, not an individual. |
-| `text` | Non-identifying | Contains synthetic support-policy content rather than customer-submitted text. |
-| `Count` | Non-identifying | Represents dataset metadata. |
+| `doc_id` | Non-identifying | Identifies a synthetic help-centre document, not an individual. Used for document retrieval and source attribution. |
+| `text` | Non-identifying | Contains synthetic support-policy content. It is not customer-submitted free text. |
 
 ### 2.9 `golden_set.json`
 
+The file contains 16 synthetic evaluation records. Each record has two keys.
+
 | Key | Classification | Decision and rationale |
 |---|---|---|
-| `value` | Non-identifying | Container key holding synthetic evaluation records; does not identify an individual. |
-| `question` | Non-identifying | Contains synthetic evaluation questions, not actual customer records. |
-| `expected_doc_id` | Non-identifying | References a synthetic help-centre document. |
-| `Count` | Non-identifying | Represents dataset metadata. |
+| `question` | Non-identifying | Contains synthetic evaluation questions, not actual customer-submitted messages or personal records. |
+| `expected_doc_id` | Non-identifying | References a synthetic help-centre document used to evaluate retrieval. |
+
+**Inventory scope:** The assignment privacy inventory covers six CSV files containing 34 columns and these two JSON files containing four keys, for a total of 38 fields. The additional `oos_questions.json` file contains the keys `question` and `domain` and is used for out-of-scope support evaluation; it is outside this eight-file inventory.
 
 ### 2.10 Identifier handling and prediction-log policy
 

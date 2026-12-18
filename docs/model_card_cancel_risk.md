@@ -99,6 +99,17 @@ Fairness summary:
 | Selection ratio | 0.5934 |
 | Selection ratio below 0.80 | Yes |
 
+#### Mitigation and trade-offs
+
+The observed city-level differences warrant investigation before operational deployment. The review should:
+
+- Validate cancellation-label quality and sample sizes by city.
+- Check whether differences reflect operational conditions, data quality, or model behaviour.
+- Evaluate mitigation options on validation data, then assess final performance and fairness metrics on an untouched held-out test set.
+- Compare any proposed threshold or model changes against recall, false-positive workload, and expected operating cost.
+
+City-specific thresholds or other fairness interventions should not be introduced without documented evaluation. Reducing disparities may increase false positives, missed cancellations, or review workload; these trade-offs must be quantified before adopting a change.
+
 The city-level true-positive-rate gap is 32.60 percentage points. The selection ratio is below the 0.80 screening threshold. These results warrant investigation; they do not by themselves establish discrimination or identify its cause.
 
 There are only 25 to 41 actual cancellations in each city. City-level recall and precision estimates are therefore subject to sampling variability.

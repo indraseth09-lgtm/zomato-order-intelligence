@@ -78,6 +78,12 @@ Pune has the highest city-level RMSE.
 | Long (>8 km) | 219 | 6.8918 | 6.8808 |
 | Missing distance | 91 | 14.2720 | 14.2949 |
 
+### Segment monitoring and mitigation
+
+Missing-distance predictions have materially higher error (RMSE 14.27 minutes) than predictions with recorded distances. These predictions should be flagged for lower reliability and investigated for missing input data. Pune and long-distance orders should be monitored separately because their RMSE values are higher than the overall test RMSE.
+
+Before recalibration or retraining, review the quality and representativeness of newly labelled delivery data for these segments. Any model change must be evaluated on validation data, with final performance assessed against the existing baseline on an untouched held-out test set. Do not interpret segment RMSE or residual standard deviation as calibrated prediction intervals.
+
 Prediction error increases across the observed distance bands. Orders with missing distance have substantially higher error than orders with known distance.
 
 ## 6. Limitations

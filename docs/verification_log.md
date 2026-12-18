@@ -136,10 +136,10 @@ The deliberate failure test did not modify the source CSV files or saved model a
 ### Structured prediction logging
 
 - Prediction records are appended as JSON Lines to `logs/predictions.jsonl`.
-- Each record includes a UTC timestamp, endpoint, model version, prediction, confidence, latency in milliseconds, and error status.
+- Each record includes a UTC timestamp, endpoint, model version, prediction, a `confidence` field (a derived score for cancellation predictions), latency in milliseconds, and error status.
 - Raw request bodies, customer identifiers, personal data, and API keys are not logged.
 - ETA confidence is null because the ETA model does not produce a calibrated uncertainty estimate.
-- Cancellation confidence is calculated as `max(p, 1 - p)`.
+- Cancellation derived score (certainty proxy) is calculated as `max(p, 1 - p)`. This is a score derived from the predicted probability, not a calibrated measure of predictive confidence.
 
 ### Monitoring metrics
 
