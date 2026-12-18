@@ -475,7 +475,8 @@ def main():
         "- Optimiser: Adam, learning rate 0.001.",
         "- Scheduler: ReduceLROnPlateau, mode=max, factor=0.5, patience=3.",
         f"- Early stopping: patience {EARLY_STOPPING_PATIENCE}, maximum {MAX_EPOCHS} epochs.",
-        f"- Training stopped at epoch {epoch}; early-stopping patience was exhausted.",
+        f"- Training stopped at epoch {epoch}; "
+        f"{'early-stopping patience was exhausted' if epochs_without_improvement >= EARLY_STOPPING_PATIENCE else 'maximum epoch limit was reached'}.",
         f"- Best epoch: {best_epoch}",
         f"- Best validation PR-AUC: {best_val_pr_auc:.6f}",
         "",
@@ -533,17 +534,19 @@ def main():
         "",
         "## Preprocessing note",
         "",
-        "The fitted Stage 2 feature builder and preprocessor were reused without refitting. "
-        "The stratified validation split was made after transformation, as required to "
-        "preserve the same fitted preprocessing used by the Stage 2 model.",
-        "",
+        "The fitted Stage 2 feature builder and preprocessor were reused without refitting "
+        "to preserve feature parity with the Logistic Regression model. The stratified "
+        "validation split was made after transformation. Consequently, validation observations "
+        "influenced the fitted preprocessing statistics and feature transformations. This "
+        "design supports a like-for-like challenger comparison but is a limitation of the "
+        "validation procedure.",
     ])
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(
-        "\n".join(report_lines),
-        encoding="utf-8",
-    )
+    "\n".join(report_lines) + "\n",
+    encoding="utf-8",
+)
 
     print("\nReport written:", REPORT_PATH)
     print("Model saved:", MODEL_PATH)

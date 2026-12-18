@@ -66,4 +66,4 @@ Retain Stage 2 Logistic Regression as the preferred operational model. Both mode
 
 ## Preprocessing note
 
-The fitted Stage 2 feature builder and preprocessor were reused without refitting. The stratified validation split was made after transformation, as required to preserve the same fitted preprocessing used by the Stage 2 model.
+The fitted Stage 2 feature builder and preprocessor were reused without refitting to preserve feature parity with the Logistic Regression model. The stratified validation split was made after transformation. Consequently, validation observations influenced the fitted preprocessing statistics and feature transformations. This design supports a like-for-like challenger comparison but is a limitation of the validation procedure.
