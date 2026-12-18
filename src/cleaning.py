@@ -129,7 +129,7 @@ def clean_orders(df):
     # Step 4: Remove impossible values.
     df = df.loc[
         (df["items"] != 0) &
-        (df["distance_km"].isna() | (df["distance_km"] >= 0))
+        (df["distance_km"].isna() | (df["distance_km"] > 0))
     ].copy()
 
     record_step("Step 4: Remove impossible values", df)

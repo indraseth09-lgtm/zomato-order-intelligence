@@ -167,7 +167,13 @@ def validate_numpy_against_pandas(merged):
         .loc[cities, "percentage_over_60_min"]
         .to_numpy()
     )
+    mean_max_abs_diff = np.max(
+        np.abs(numpy_mean_matrix - pandas_mean_matrix)
+    )
 
+    late_max_abs_diff = np.max(
+        np.abs(numpy_late_percentages - pandas_late_percentages)
+    )
     # Validate both NumPy calculations against pandas.
     assert np.allclose(
         numpy_mean_matrix,
@@ -185,7 +191,14 @@ def validate_numpy_against_pandas(merged):
     print("Tolerance: 1e-6")
     print("Mean delivery-time matrix: MATCH")
     print("Late-delivery percentages: MATCH")
-
+    print(
+        f"Mean matrix maximum absolute difference: "
+        f"{mean_max_abs_diff:.12f}"
+    )
+    print(
+        f"Late-delivery maximum absolute difference: "
+        f"{late_max_abs_diff:.12f}"
+    )
 def analyse_skewness():
     """
     Calculate skewness before and after natural-log transformation.
@@ -368,7 +381,7 @@ def build_data_quality_assessment():
     quality_table = pd.DataFrame([
         {
             "dimension": "Accuracy",
-            "defect": "Rows with impossible values",
+            "defect": "Rows containing impossible values",
             "defect_count": int(impossible_rows),
             "cleaning_step": "Step 4: Remove impossible values",
         },
@@ -376,37 +389,40 @@ def build_data_quality_assessment():
             "dimension": "Completeness",
             "defect": "Missing cells after cleaning",
             "defect_count": int(missing_cells),
-            "cleaning_step": "Train-only median/mode imputation",
+            "cleaning_step": (
+                "Train-only median/mode imputation"
+            ),
         },
         {
             "dimension": "Consistency",
-            "defect": "Cells with leading/trailing whitespace",
-            "defect_count": int(whitespace_cells),
-            "cleaning_step": "Step 2: Standardise strings",
-        },
-        {
-            "dimension": "Consistency",
-            "defect": "Bangalore city values",
-            "defect_count": int(bangalore_values),
-            "cleaning_step": "Step 2: Map Bangalore to Bengaluru",
-        },
-        {
-            "dimension": "Consistency",
-            "defect": "Weather values marked NA",
-            "defect_count": int(weather_na_values),
-            "cleaning_step": "Step 2: Replace NA with missing",
+            "defect": (
+                f"{int(whitespace_cells)} whitespace cells; "
+                f"{int(bangalore_values)} Bangalore city values; "
+                f"{int(weather_na_values)} weather values marked NA"
+            ),
+            "defect_count": int(
+                whitespace_cells
+                + bangalore_values
+                + weather_na_values
+            ),
+            "cleaning_step": (
+                "Step 2: Standardise strings, map Bangalore "
+                "to Bengaluru, and replace NA with missing"
+            ),
         },
         {
             "dimension": "Timeliness",
-            "defect": "Invalid or unsupported dates",
-            "defect_count": int(invalid_dates),
-            "cleaning_step": "Step 3: Parse specified date formats",
-        },
-        {
-            "dimension": "Timeliness",
-            "defect": "Dates outside required 2026 range",
-            "defect_count": int(out_of_range_dates),
-            "cleaning_step": "Step 3: Validate date range",
+            "defect": (
+                "Invalid/unsupported dates and dates outside "
+                "the required 2026 range"
+            ),
+            "defect_count": int(
+                invalid_dates + out_of_range_dates
+            ),
+            "cleaning_step": (
+                "Step 3: Parse specified date formats "
+                "and validate date range"
+            ),
         },
     ])
 

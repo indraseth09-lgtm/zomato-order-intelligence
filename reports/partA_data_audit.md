@@ -16,12 +16,9 @@
 
 ## Data-quality assessment
 
-| dimension    | defect                                 |   defect_count | cleaning_step                        |
-|:-------------|:---------------------------------------|---------------:|:-------------------------------------|
-| Accuracy     | Rows with impossible values            |             40 | Step 4: Remove impossible values     |
-| Completeness | Missing cells after cleaning           |           1437 | Train-only median/mode imputation    |
-| Consistency  | Cells with leading/trailing whitespace |            453 | Step 2: Standardise strings          |
-| Consistency  | Bangalore city values                  |             76 | Step 2: Map Bangalore to Bengaluru   |
-| Consistency  | Weather values marked NA               |            246 | Step 2: Replace NA with missing      |
-| Timeliness   | Invalid or unsupported dates           |              0 | Step 3: Parse specified date formats |
-| Timeliness   | Dates outside required 2026 range      |              0 | Step 3: Validate date range          |
+| dimension    | defect                                                                       |   defect_count | cleaning_step                                                                        |
+|:-------------|:-----------------------------------------------------------------------------|---------------:|:-------------------------------------------------------------------------------------|
+| Accuracy     | Rows containing impossible values                                            |             40 | Step 4: Remove impossible values                                                     |
+| Completeness | Missing cells after cleaning                                                 |           1437 | Train-only median/mode imputation                                                    |
+| Consistency  | 453 whitespace cells; 76 Bangalore city values; 246 weather values marked NA |            775 | Step 2: Standardise strings, map Bangalore to Bengaluru, and replace NA with missing |
+| Timeliness   | Invalid/unsupported dates and dates outside the required 2026 range          |              0 | Step 3: Parse specified date formats and validate date range                         |
