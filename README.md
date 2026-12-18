@@ -27,7 +27,7 @@ zomato-order-intelligence/
 ├── models/                # Trained model artifacts and thresholds
 ├── prompts/               # Support, triage, and judge prompts
 ├── reports/               # Part A–D reports and evaluation outputs
-├── scripts/               # Part A and Part D execution scripts
+├── scripts/               # Runnable Part A–E execution and evaluation scripts
 ├── src/                   # Data preparation, modelling, and customer intelligence
 ├── tests/                 # API and monitoring acceptance checks
 ├── Dockerfile
@@ -133,7 +133,7 @@ $env:PYTHONPATH="."; .\.venv\Scripts\python.exe scripts\partA_pipeline.py
 **ETA model**
 
 ```powershell
-$env:PYTHONPATH="."; .\.venv\Scripts\python.exe src\eta_model.py
+$env:PYTHONPATH="."; .\.venv\Scripts\python.exe scripts\partB_eta.py
 ```
 
 **Expected result:** evaluates ETA model candidates, selects and fits the final ETA model, evaluates test performance, and saves the model and report outputs.
@@ -141,7 +141,7 @@ $env:PYTHONPATH="."; .\.venv\Scripts\python.exe src\eta_model.py
 **Cancellation-risk model**
 
 ```powershell
-.\.venv\Scripts\python.exe src\cancel_model.py
+$env:PYTHONPATH=".";.\.venv\Scripts\python.exe scripts\partB_cancel.py
 ```
 
 **Expected result:** evaluates cancellation-risk candidates, performs out-of-fold threshold selection, evaluates the selected model, and saves the model, threshold, and report outputs.
@@ -149,7 +149,7 @@ $env:PYTHONPATH="."; .\.venv\Scripts\python.exe src\eta_model.py
 **Neural-network challenger**
 
 ```powershell
-.\.venv\Scripts\python.exe src\neural_challenger.py
+$env:PYTHONPATH=".";.\.venv\Scripts\python.exe scripts\partB_neural.py
 ```
 
 **Expected result:** trains and evaluates the neural-network challenger and records its comparison with the retained cancellation-risk model.
@@ -157,7 +157,7 @@ $env:PYTHONPATH="."; .\.venv\Scripts\python.exe src\eta_model.py
 ### Part C — Customer Intelligence
 
 ```powershell
-.\.venv\Scripts\python.exe src\customer_intelligence.py
+$env:PYTHONPATH=".";.\.venv\Scripts\python.exe scripts\partC_customer_intelligence.py
 ```
 
 **Expected result:** performs customer segmentation, anomaly detection, and collaborative-filtering analysis, and generates the Part C report.
@@ -195,7 +195,6 @@ Run API acceptance checks:
 ```powershell
 .\.venv\Scripts\python.exe tests\api_checks.py
 ```
-
 **Expected result:** validates health and information endpoints, ETA and cancellation prediction parity, request validation, and support-assistant behaviour.
 
 Run monitoring checks:
@@ -217,7 +216,7 @@ Run data-drift analysis:
 Run release gates:
 
 ```powershell
-.\.venv\Scripts\python.exe mlops\pipeline_gates.py
+$env:PYTHONPATH=".";.\.venv\Scripts\python.exe scripts\partE_release_gates.py
 ```
 
 **Expected result:** validates data quality, model performance, and prediction-output requirements.
@@ -225,7 +224,7 @@ Run release gates:
 Run the intentional failure self-test:
 
 ```powershell
-.\.venv\Scripts\python.exe mlops\pipeline_gates.py --self-test-failure
+$env:PYTHONPATH="."; .\.venv\Scripts\python.exe scripts\partE_release_gates.py --self-test-failure
 ```
 
 **Expected result:** injects a constant feature into an in-memory copy and verifies that the release gate detects the failure. The source datasets are not modified.
